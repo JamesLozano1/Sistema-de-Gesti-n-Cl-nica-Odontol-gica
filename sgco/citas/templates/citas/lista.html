@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Lista de Citas</h1>
+
+<a href="/citas/crear/">➕ Nueva Cita</a>
+
+<hr>
+
+<ul>
+    {% for cita in citas %}
+        <li>
+            <strong>{{ cita.paciente }}</strong><br>
+            Fecha: {{ cita.fecha }}<br>
+            Hora: {{ cita.hora }}<br>
+            Estado: {{ cita.estado }}<br>
+
+            {% if cita.estado == 'agendada' %}
+                <a href="/citas/atender/{{ cita.id }}/" class="button-link">
+                    ✔ Marcar como atendida
+                </a>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

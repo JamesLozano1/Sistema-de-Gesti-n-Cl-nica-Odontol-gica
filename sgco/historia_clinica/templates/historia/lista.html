@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Historia Clínica</h1>
+
+<a href="/historia/crear/">➕ Nueva Historia</a>
+
+<hr>
+
+<ul>
+    {% for h in historias %}
+        <li>
+            <strong>{{ h.paciente }}</strong><br>
+            Fecha: {{ h.fecha }}<br>
+            Descripción: {{ h.descripcion }}<br>
+            Tratamiento: {{ h.tratamiento }}
+        </li>
+        <hr>
+    {% endfor %}
+</ul>
+{% endblock %}

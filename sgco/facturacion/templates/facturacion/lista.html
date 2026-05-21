@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Facturación</h1>
+
+<a href="/facturacion/crear/">➕ Nueva Factura</a>
+
+<hr>
+
+<ul>
+    {% for f in facturas %}
+        <li>
+            <strong>{{ f.paciente }}</strong><br>
+            Servicio: {{ f.servicio }}<br>
+            Valor: ${{ f.valor }}<br>
+            Fecha: {{ f.fecha }}
+        </li>
+        <hr>
+    {% endfor %}
+</ul>
+{% endblock %}

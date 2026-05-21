@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Crear Factura</h1>
+
+{% if form.errors %}
+<div style="color:red;">
+    {{ form.errors }}
+</div>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+
+<a href="/facturacion/">Volver</a>
+{% endblock %}

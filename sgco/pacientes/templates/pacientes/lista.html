@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Lista de Pacientes</h1>
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Buscar paciente..." value="{{ query }}">
+    <button type="submit">Buscar</button>
+</form>
+
+<br>
+
+<a href="/pacientes/crear/">➕ Crear nuevo paciente</a>
+
+<hr>
+
+<ul>
+    {% for paciente in pacientes %}
+        <li>
+            <strong>{{ paciente.nombre }} {{ paciente.apellido }}</strong><br>
+            Cédula: {{ paciente.cedula }}<br>
+            Teléfono: {{ paciente.telefono }}<br>
+            Email: {{ paciente.email }}
+        </li>
+        <hr>
+    {% empty %}
+        <p>No se encontraron pacientes</p>
+    {% endfor %}
+</ul> 
+{% endblock %}
