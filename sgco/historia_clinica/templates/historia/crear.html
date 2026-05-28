@@ -1,14 +1,17 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<center>
 
-<h1>Registrar Historia Clínica</h1>
-
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Guardar</button>
-</form>
-
-<a href="/historia/">Volver</a>
+    
+    <h1>Registrar Historia Clínica</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+    
+    <a class="button1" href="/historia/">Volver</a>
+</center>
 {% endblock %}

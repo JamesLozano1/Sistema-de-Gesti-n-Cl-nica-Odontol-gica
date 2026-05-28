@@ -5,18 +5,21 @@
 <h1>Crear Cita</h1>
 
 {% if form.errors %}
-<div style="color: red; border: 1px solid red; padding: 10px;">
-    <strong>Errores:</strong>
-    {{ form.errors }}
-</div>
-{% endif %}
+<center>
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Guardar</button>
-</form>
-
-<br>
-<a href="/citas/">⬅ Volver</a>
+    <div style="color: red; border: 1px solid red; padding: 10px;">
+        <strong>Errores:</strong>
+        {{ form.errors }}
+    </div>
+    {% endif %}
+    
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+    
+    <br>
+    <a class="button1" href="/citas/">⬅ Volver</a>
+</center>
 {% endblock %}
