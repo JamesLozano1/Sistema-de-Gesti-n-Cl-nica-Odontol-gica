@@ -26,4 +26,7 @@ urlpatterns = [
     path('citas/', include('citas.urls')),
     path('historia/', include('historia_clinica.urls')),
     path('facturacion/', include('facturacion.urls')),
+    path('usuarios/', include('usuarios.urls')),
+    path('', include('usuarios.urls')),
+
 ]

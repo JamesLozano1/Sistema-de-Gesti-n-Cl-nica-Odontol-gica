@@ -83,7 +83,19 @@
       margin-top: auto;
       font-size: 10px; letter-spacing: 1px;
       color: rgba(245,240,232,0.2); padding: 4px;
+      display: flex; flex-direction: column; gap: 8px;
     }
+    .nav-logout {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      text-decoration: none; color: rgba(245,240,232,0.4);
+      font-size: 13px; font-weight: 400;
+      transition: background 0.2s, color 0.2s;
+      margin-bottom: 8px;
+    }
+    .nav-logout:hover { background: rgba(212,68,42,0.15); color: var(--red); }
+    .nav-logout .icon { font-size: 16px; width: 20px; text-align: center; }
+    .nav-version { font-size: 10px; letter-spacing: 1px; color: rgba(245,240,232,0.2); padding: 0 4px; }
 
     /* ── MAIN ── */
     .container {
@@ -223,290 +235,79 @@
 </head>
 <body>
 
-<nav>
-  <a href="/" class="nav-logo">
-    <div class="nav-logo-icon">🦷</div>
-    <div>
-      <div class="nav-logo-text">DentaSys</div>
-      <div class="nav-logo-sub">SGCO</div>
-    </div>
-  </a>
+  {% load roles %}
 
-  <div class="nav-section">Módulos</div>
-  <div class="nav-links">
-    <a href="/pacientes/"   class="nav-link {% block nav_pacientes %}{% endblock %}"><span class="icon">👤</span> Pacientes</a>
-    <a href="/citas/"       class="nav-link {% block nav_citas %}{% endblock %}"><span class="icon">📅</span> Citas</a>
-    <a href="/historia/"    class="nav-link {% block nav_historia %}{% endblock %}"><span class="icon">🧠</span> Historia Clínica</a>
-    <a href="/facturacion/" class="nav-link {% block nav_facturacion %}{% endblock %}"><span class="icon">💰</span> Facturación</a>
+  <nav>
+    <a href="/" class="nav-logo">
+      <div class="nav-logo-icon">🦷</div>
+      <div>
+        <div class="nav-logo-text">DentaSys</div>
+        <div class="nav-logo-sub">SGCO</div>
+      </div>
+    </a>
+
+    {% if user.is_authenticated %}
+
+      <div class="nav-section">Módulos</div>
+      <div class="nav-links">
+
+        {% if user|tiene_grupo:"Administrador" %}
+          <a href="/pacientes/"   class="nav-link {% if request.path == '/pacientes/' %}active{% endif %}">
+            <span class="icon">👤</span> Pacientes
+          </a>
+          <a href="/citas/"       class="nav-link {% if request.path == '/citas/' %}active{% endif %}">
+            <span class="icon">📅</span> Citas
+          </a>
+          <a href="/historia/"    class="nav-link {% if request.path == '/historia/' %}active{% endif %}">
+            <span class="icon">🧠</span> Historia Clínica
+          </a>
+          <a href="/facturacion/" class="nav-link {% if request.path == '/facturacion/' %}active{% endif %}">
+            <span class="icon">💰</span> Facturación
+          </a>
+        {% endif %}
+
+        {% if user|tiene_grupo:"Odontologo" %}
+          <a href="/historia/" class="nav-link {% if request.path == '/historia/' %}active{% endif %}">
+            <span class="icon">🧠</span> Historia Clínica
+          </a>
+        {% endif %}
+
+        {% if user|tiene_grupo:"Recepcionista" %}
+          <a href="/citas/"     class="nav-link {% if request.path == '/citas/' %}active{% endif %}">
+            <span class="icon">📅</span> Citas
+          </a>
+          <a href="/pacientes/" class="nav-link {% if request.path == '/pacientes/' %}active{% endif %}">
+            <span class="icon">👤</span> Pacientes
+          </a>
+        {% endif %}
+
+      </div>
+
+      <div class="nav-footer">
+        <a href="/logout/" class="nav-logout">
+          <span class="icon">🚪</span> Cerrar sesión
+        </a>
+        <span class="nav-version">DentaSys v1.0</span>
+      </div>
+
+    {% else %}
+
+      <div class="nav-links">
+        <a href="/login/" class="nav-link">
+          <span class="icon">🔑</span> Login
+        </a>
+      </div>
+      <div class="nav-footer">
+        <span class="nav-version">DentaSys v1.0</span>
+      </div>
+
+    {% endif %}
+  </nav>
+
+  <div class="container">
+    {% block content %}
+    {% endblock %}
   </div>
-
-  <div class="nav-footer">DentaSys v1.0</div>
-</nav>
-
-<div class="container">
-  {% block content %}
-  {% endblock %}
-</div>
 
 </body>
 </html>
-
-<style>
-    /* ===== RESET ===== */
-
-
-/* ===== CONTENEDOR ===== */
-.container {
-    padding: 30px;
-}
-
-/* ===== TITULOS ===== */
-h2 {
-    margin-bottom: 15px;
-    color: #2d3436;
-}
-
-/* ===== BOTONES ===== */
-button {
-    background: linear-gradient(90deg, #00b894, #00cec9);
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: scale(1.05);
-    opacity: 0.9;
-}
-
-/* ===== LINKS BOTON ===== */
-a.button-link {
-    display: inline-block;
-    background: #0984e3;
-    color: white;
-    padding: 8px 15px;
-    border-radius: 5px;
-    text-decoration: none;
-    margin-bottom: 10px;
-}
-
-a.button-link:hover {
-    background: #74b9ff;
-}
-
-/* ===== FORMULARIOS ===== */
-form {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    max-width: 500px;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-}
-
-form label {
-    font-weight: bold;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    margin-bottom: 15px;
-    border: 1px solid #dcdde1;
-    border-radius: 6px;
-    transition: 0.3s;
-}
-
-input:focus, select:focus, textarea:focus {
-    border-color: #00cec9;
-    outline: none;
-}
-
-/* ===== LISTAS (TARJETAS) ===== */
-ul {
-    list-style: none;
-}
-
-li {
-    background: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    box-shadow: 0px 3px 10px rgba(0,0,0,0.08);
-    transition: 0.3s;
-}
-
-li:hover {
-    transform: translateY(-3px);
-}
-
-/* ===== TEXTO ===== */
-strong {
-    color: #0984e3;
-}
-
-/* ===== ERRORES ===== */
-.errorlist, .error {
-    background: #ffe6e6;
-    color: #d63031;
-    padding: 10px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-}
-
-/* ===== SEPARADOR ===== */
-hr {
-    border: none;
-    height: 1px;
-    background: #dfe6e9;
-    margin: 15px 0;
-}
-
-/* ===== HOME CARDS ===== */
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    text-align: center;
-    width: 200px;
-    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: scale(1.05);
-    background: #f1f2f6;
-}
-
-.card a {
-    text-decoration: none;
-    color: #2d3436;
-    font-weight: bold;
-}
-
-/* ===== GRID HOME ===== */
-.grid {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-
-/* From Uiverse.io by yaasiinaxmed */ 
-.button {
-  --color: #0077ff;
-  font-family: inherit;
-  display: inline-block;
-  width: 6em;
-  height: 2.6em;
-  line-height: 2.5em;
-  overflow: hidden;
-  cursor: pointer;
-  margin: 20px;
-  font-size: 17px;
-  z-index: 1;
-  color: var(--color);
-  border: 2px solid var(--color);
-  border-radius: 6px;
-  position: relative;
-}
-
-.button::before {
-  position: absolute;
-  content: "";
-  background: var(--color);
-  width: 150px;
-  height: 200px;
-  z-index: -1;
-  border-radius: 50%;
-}
-
-.button:hover {
-  color: white;
-}
-
-.button:before {
-  top: 100%;
-  left: 100%;
-  transition: 0.3s all;
-}
-
-.button:hover::before {
-  top: -30px;
-  left: -30px;
-}
-
-
-
-
-
-/* From Uiverse.io by cssbuttons-io */ 
-.button1 {
- appearance: button;
- background-color: #1899D6;
- border: solid transparent;
- border-radius: 16px;
- border-width: 0 0 4px;
- box-sizing: border-box;
- color: #FFFFFF;
- cursor: pointer;
- display: inline-block;
- font-size: 15px;
- font-weight: 700;
- letter-spacing: .8px;
- line-height: 20px;
- margin: 0;
- outline: none;
- overflow: visible;
- padding: 13px 19px;
- text-align: center;
- text-transform: uppercase;
- touch-action: manipulation;
- transform: translateZ(0);
- transition: filter .2s;
- user-select: none;
- -webkit-user-select: none;
- vertical-align: middle;
- white-space: nowrap;
-}
-
-.button1:after {
- background-clip: padding-box;
- background-color: #1CB0F6;
- border: solid transparent;
- border-radius: 16px;
- border-width: 0 0 4px;
- bottom: -4px;
- content: "";
- left: 0;
- position: absolute;
- right: 0;
- top: 0;
- z-index: -1;
-}
-
-.button1:main, .button1:focus {
- user-select: auto;
-}
-
-.button1:hover:not(:disabled) {
- filter: brightness(1.1);
-}
-
-.button1:disabled {
- cursor: auto;
-}
-
-.button1:active:after {
- border-width: 0 0 0px;
-}
-
-.button1:active {
- padding-bottom: 10px;
-}
-
-</style>

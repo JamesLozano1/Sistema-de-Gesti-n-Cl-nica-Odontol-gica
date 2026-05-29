@@ -3,6 +3,15 @@ from .models import Cita
 from django import forms
 from django.shortcuts import get_object_or_404
 from django.core.exceptions import ValidationError
+from django.contrib.auth.decorators import login_required, user_passes_test
+
+
+def es_recepcionista(user):
+    return (
+        user.groups.filter(name='Recepcionista').exists()
+        or user.groups.filter(name='Administrador').exists()
+    )
+    user.groups.filter(name='Recepcionista').exists()
 
 
 class CitaForm(forms.ModelForm):
@@ -11,11 +20,14 @@ class CitaForm(forms.ModelForm):
         fields = '__all__'
 
 
+@login_required
 def lista_citas(request):
     citas = Cita.objects.all()
     return render(request, 'citas/lista.html', {'citas': citas})
 
 
+@login_required
+@user_passes_test(es_recepcionista)
 def crear_cita(request):
     if request.method == 'POST':
         form = CitaForm(request.POST)

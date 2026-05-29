@@ -1,6 +1,14 @@
 from django.shortcuts import render, redirect
 from .models import HistoriaClinica
 from django import forms
+from django.contrib.auth.decorators import login_required, user_passes_test
+
+
+def es_odontologo(user):
+    return (
+        user.groups.filter(name='Odontologo').exists()
+        or user.groups.filter(name='Administrador').exists()
+    )
 
 
 class HistoriaForm(forms.ModelForm):
@@ -18,11 +26,14 @@ class HistoriaForm(forms.ModelForm):
             )
 
 
+@login_required
 def lista_historias(request):
     historias = HistoriaClinica.objects.all().order_by('-fecha')
     return render(request, 'historia/lista.html', {'historias': historias})
 
 
+@login_required
+@user_passes_test(es_odontologo)
 def crear_historia(request):
     if request.method == 'POST':
         form = HistoriaForm(request.POST)
